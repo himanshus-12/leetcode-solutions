@@ -1,0 +1,30 @@
+class Solution {
+public:
+    bool isAnagram(string s, string t) {
+        
+        int m=  s.length();
+        int n = t.length();
+
+        int freq1[26] = {0};
+        int freq2[26] = {0};
+
+        for(int i = 0; i < m; i++) {
+            int idx1 = s[i] - 'a';
+            freq1[idx1]++;
+        }
+
+        for(int i = 0; i < n; i++) {
+            int idx2 = t[i] - 'a';
+            freq2[idx2]++;
+        }
+
+        for(int i = 0; i < 26; i++) {
+
+            if(freq1[i] != freq2[i]) {
+                return false;
+            }
+        }
+
+        return true;
+    }
+};
